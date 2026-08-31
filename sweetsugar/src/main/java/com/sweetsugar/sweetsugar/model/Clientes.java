@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
-@Entity //es una tabla es una entidad le dice a spring boot y jpa : esta clase de java representa una tabla en la base de datos
+@Entity // una tabla es una entidad le dice a spring boot y jpa : esta clase de java representa una tabla en la base de datos
 @Table (name ="clientes")
 @Getter
 @Setter

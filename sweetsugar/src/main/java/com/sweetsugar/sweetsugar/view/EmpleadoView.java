@@ -47,7 +47,7 @@ public class EmpleadoView
     {
         empleadoRepository.save(empleado);
         ra.addAttribute("message","empleado guardado con exito");
-        return "redirect:/view/empleado/form";
+        return "redirect:/view/empleado";
     }
 
 
@@ -68,7 +68,7 @@ public class EmpleadoView
       public String delete(@PathVariable Long id,RedirectAttributes ra)
     {
         empleadoRepository.deleteById(id);
-        ra.addAttribute("message ","empleado eliminado con exito");
-        return "empleado/form";
+        ra.addAttribute("message ", "empleado eliminado con exito");
+        return "redirect:/view/empleado";
     }
 }

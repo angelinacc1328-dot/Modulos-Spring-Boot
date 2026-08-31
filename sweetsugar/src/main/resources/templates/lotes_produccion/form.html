@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${lotes_produccion.id_lote_produccion == null}
+            ? 'Registrar lote produccion'
+            : 'Editar Lote produccion'">
+        Formulario Lotes Produccion
+    </title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet"
+          th:href="@{/css/lotes_produccion-form.css}">
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-800">
+
+<!-- Encabezado -->
+<header class="bg-slate-900 shadow-lg">
+
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+
+        <div>
+
+            <h1 class="text-2xl font-bold text-white"
+                th:text="${lotes_produccion.id_lote_produccion == null}
+                ? 'Registrar Lote producion'
+                : 'Editar Lote produccion'">
+
+                Formulario Lotes produccion
+
+            </h1>
+
+            <p class="mt-1 text-sm text-slate-300"
+               th:text="${lotes_produccion.id_lote_produccion == null}
+               ? 'Complete la información para crear un nuevo lote.'
+               : 'Actualice la información del lote seleccionado.'">
+
+                Complete la información del lote.
+
+            </p>
+
+        </div>
+
+        <div class="hidden rounded-full bg-blue-500/20 px-4 py-2 text-sm font-medium text-blue-300 md:block">
+
+            <span th:text="${lotes_produccion.id_lote_produccion== null}
+                  ? 'Nuevo registro'
+                  : 'Modificación de lote'">
+
+                Gestión de lotes
+
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- Contenido principal -->
+<main class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+
+    <!-- Tarjeta principal -->
+    <section class="overflow-hidden rounded-2xl bg-white shadow-lg">
+
+        <!-- Encabezado del formulario -->
+        <div class="border-b border-slate-200 bg-slate-50 px-6 py-5 sm:px-8">
+
+            <div class="flex items-center gap-4">
+
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke-width="1.8"
+                         stroke="currentColor"
+                         class="h-7 w-7">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2 class="text-xl font-bold text-slate-900">
+                        Información del lote
+                    </h2>
+
+                    <p class="mt-1 text-sm text-slate-500">
+                        Los campos marcados con
+                        <span class="font-bold text-red-500">*</span>
+                        son obligatorios.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Formulario -->
+        <form th:action="@{/view/lotes_produccion/save}"
+              th:object="${lotes_produccion}"
+              method="post"
+              class="p-6 sm:p-8">
+
+            <!-- Campo oculto para el ID -->
+            <input type="hidden"
+                   th:field="*{id_lote_produccion}">
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+                <!-- Fecha inicio -->
+                <div>
+
+                    <label for="fecha_inicio"
+                           class="mb-2 block text-sm font-semibold text-slate-700">
+
+                        Fceha inicio
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.8"
+                                 stroke="currentColor"
+                                 class="h-5 w-5">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6.75-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.169.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.337 0Z"/>
+
+                            </svg>
+
+                        </div>
+                        <input type="text"
+                               id="fecha_inicio"
+                               th:field="*{fecha_inicio}"
+                               placeholder="Ingrese la fecha de inicio"
+                               minlength="2"
+                               maxlength="60"
+                               required
+                               class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                    </div>
+
+                    <p th:if="${#fields.hasErrors('fecha_inicio')}"
+                       th:errors="*{fecha_inicio}"
+                       class="mt-2 text-sm font-medium text-red-600">
+                    </p>
+
+                </div>
+
+
+
+
+                <!-- Fecha fin-->
+                <div>
+
+                    <label for="fecha_fin"
+                           class="mb-2 block text-sm font-semibold text-slate-700">
+
+                        Fecha Fin
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.8"
+                                 stroke="currentColor"
+                                 class="h-5 w-5">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <input type="text"
+                               id="fecha_fin"
+                               th:field="*{fecha_fin}"
+                               placeholder="ingrese la fecha fin"
+                               minlength="7"
+                               maxlength="20"
+                               required
+                               class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                    </div>
+
+                    <p th:if="${#fields.hasErrors('fecha_fin')}"
+                       th:errors="*{fecha_fin}"
+                       class="mt-2 text-sm font-medium text-red-600">
+                    </p>
+
+                </div>
+
+
+
+
+                <!--  estado -->
+                <div>
+
+                    <label for="estado"
+                           class="mb-2 block text-sm font-semibold text-slate-700">
+
+                            Estado
+                        <span class="text-red-500">*</span>
+
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 fill="none"
+                                 viewBox="0 0 24 24"
+                                 stroke-width="1.8"
+                                 stroke="currentColor"
+                                 class="h-5 w-5">
+
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M18 7.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.75 12a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5ZM15 13.5a6 6 0 0 0-6 6h12a6 6 0 0 0-6-6ZM6.75 13.5a5.25 5.25 0 0 0-5.25 5.25h5.625a7.458 7.458 0 0 1 1.178-3.628A5.225 5.225 0 0 0 6.75 13.5Z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <input type="text"
+                               id="estado"
+                               th:field="*{estado}"
+                               placeholder="Ingrese el estado"
+                               minlength="2"
+                               maxlength="60"
+                               required
+                               class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-4 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                    </div>
+
+                    <p th:if="${#fields.hasErrors('estado')}"
+                       th:errors="*{estado}"
+                       class="mt-2 text-sm font-medium text-red-600">
+                    </p>
+
+                </div>
+            </div>
+
+
+
+            <!-- Empleado -->
+            <div>
+
+                <label for="id_empleado"
+                       class="mb-2 block text-sm font-semibold text-slate-700">
+
+                    Empleado
+                    <span class="text-red-500">*</span>
+
+                </label>
+
+                <select id="id_empleado"
+                        name="id_empleado"
+                        required
+                        class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 px-4 text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                    <option value="">Seleccione un empleado</option>
+
+                    <option th:each="empleado : ${empleados}"
+                            th:value="${empleado.id_empleado}"
+                            th:text="${empleado.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Producto -->
+            <div>
+
+                <label for="id_producto"
+                       class="mb-2 block text-sm font-semibold text-slate-700">
+
+                    Producto
+                    <span class="text-red-500">*</span>
+
+                </label>
+
+                <select id="id_producto"
+                        name="id_producto"
+                        required
+                        class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 px-4 text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                    <option value="">Seleccione un producto</option>
+
+                    <option th:each="producto : ${productos}"
+                            th:value="${producto.id_producto}"
+                            th:text="${producto.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Materia prima -->
+            <div>
+
+                <label for="id_materia_prima"
+                       class="mb-2 block text-sm font-semibold text-slate-700">
+
+                    Materia prima
+                    <span class="text-red-500">*</span>
+
+                </label>
+
+                <select id="id_materia_prima"
+                        name="id_materia_prima"
+                        required
+                        class="form-input w-full rounded-lg border border-slate-300 bg-white py-3 px-4 text-slate-800 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+
+                    <option value="">Seleccione una materia prima</option>
+
+                    <option th:each="materia : ${materiasPrimas}"
+                            th:value="${materia.id_materia_prima}"
+                            th:text="${materia.nombre}">
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Botones -->
+            <div class="mt-8 flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
+
+                <a th:href="@{/view/lotes_produccion}"
+                   class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke-width="2"
+                         stroke="currentColor"
+                         class="h-5 w-5">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+
+                    </svg>
+
+                    Volver
+
+                </a>
+
+                <button type="submit"
+                        class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke-width="2"
+                         stroke="currentColor"
+                         class="h-5 w-5">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M9 12.75 11.25 15 15 9.75m6 2.25a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+
+                    </svg>
+
+                    <span th:text="${lotes_produccion.id_lote_produccion == null}
+                          ? 'Registrar Lote'
+                          : 'Guardar cambios'">
+
+                        Guardar
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<!-- Pie de página -->
+<footer class="mt-8 border-t border-slate-200 bg-white">
+
+    <div class="mx-auto max-w-7xl px-6 py-5 text-center text-sm text-slate-500">
+
+        Sistema de Gestión de lotes
+
+        <span th:text="${#dates.year(#dates.createNow())}">
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- JS personalizado -->
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

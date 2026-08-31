@@ -47,7 +47,7 @@ public class ClientesView {
     {
       clientesRepository.save(clientes);
       ra.addAttribute("message","cliente creado con exito");
-      return "redirect:/view/clientes/form";
+      return "redirect:/view/clientes";
     }
 
 
