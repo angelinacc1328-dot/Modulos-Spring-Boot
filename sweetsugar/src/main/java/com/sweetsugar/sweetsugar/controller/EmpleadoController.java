@@ -1,8 +1,7 @@
 package com.sweetsugar.sweetsugar.controller;
-
-import com.sweetsugar.sweetsugar.model.Empleado;
-import com.sweetsugar.sweetsugar.repository.EmpleadoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.dto.EmpleadoDTO;
+import com.sweetsugar.sweetsugar.service.EmpleadoService;
+//import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,38 +11,41 @@ import java.util.List;
 
 
 public class EmpleadoController {
-    @Autowired
-    private EmpleadoRepository empleadoRepository;
+   // @Autowired
+    private final EmpleadoService empleadoService;
+    public EmpleadoController(EmpleadoService empleadoService)
+    {
+        this.empleadoService = empleadoService;
+    }
 
 
     @GetMapping
-    public List<Empleado> getALL()
+    public List<EmpleadoDTO> getALL()
     {
-        return empleadoRepository.findAll();
+        return empleadoService.obtenerTodos();
     }
 
 
 
     @GetMapping("/{id}")
-     public Empleado getById (@PathVariable Long id)
+     public EmpleadoDTO getById (@PathVariable Long id)
     {
-        return empleadoRepository.findById(id).orElse(null);
+        return empleadoService.obtenerPorId(id);
     }
 
 
     @PostMapping
-    public Empleado create(@RequestBody Empleado empleado)
+    public EmpleadoDTO create(@RequestBody EmpleadoDTO dto)
     {
-        return empleadoRepository.save(empleado);
+        return empleadoService.guardar(dto);
     }
 
 
 
     @PutMapping("/{id}")
-     public Empleado update(@PathVariable Long id, @RequestBody Empleado empleado)
+     public EmpleadoDTO update(@PathVariable Long id, @RequestBody EmpleadoDTO dto)
     {
-        empleado.setId_empleado(id);
-        return empleadoRepository.save(empleado);
+        return empleadoService.actualizar(id , dto);
     }
 
 
@@ -51,6 +53,6 @@ public class EmpleadoController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id)
     {
-        empleadoRepository.deleteById(id);
+        empleadoService.eliminar(id);
     }
 }

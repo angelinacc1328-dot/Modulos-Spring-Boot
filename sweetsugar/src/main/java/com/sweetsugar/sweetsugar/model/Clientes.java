@@ -1,8 +1,10 @@
 package com.sweetsugar.sweetsugar.model;
 
+import com.sweetsugar.sweetsugar.dto.ClientesDTO;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
+import org.springframework.stereotype.Component;
 
 @Entity // una tabla es una entidad le dice a spring boot y jpa : esta clase de java representa una tabla en la base de datos
 @Table (name ="clientes")

@@ -1,8 +1,7 @@
 package com.sweetsugar.sweetsugar.controller;
-
-import com.sweetsugar.sweetsugar.model.Materia_prima;
-import com.sweetsugar.sweetsugar.repository.Materia_primaRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.dto.Materia_primaDTO;
+//import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.service.Materia_primaService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,39 +12,42 @@ import java.util.List;
 
 public class Materia_primaController
 {
-    @Autowired
-    private Materia_primaRepository materia_primaRepository;
+   // @Autowired
+    private Materia_primaService materia_primaService;
+    public Materia_primaController(Materia_primaService materia_primaService)
+    {
+        this.materia_primaService = materia_primaService;
+    }
 
 
     @GetMapping
-    public List<Materia_prima> getALL()
+    public List<Materia_primaDTO> getALL()
     {
-       return materia_primaRepository.findAll();
+       return materia_primaService.obtenerTodos();
     }
 
 
 
     @GetMapping("/{id}")
-    public Materia_prima getById(@PathVariable Long id)
+    public Materia_primaDTO getById(@PathVariable Long id)
     {
-        return materia_primaRepository.findById(id).orElse(null);
+        return materia_primaService.obtenerPorId(id);
     }
 
 
 
     @PostMapping
-    public Materia_prima create(@RequestBody Materia_prima materia_prima)
+    public Materia_primaDTO create(@RequestBody Materia_primaDTO dto)
     {
-        return materia_primaRepository.save(materia_prima);
+        return materia_primaService.guardar(dto);
     }
 
 
 
     @PutMapping("/{id}")
-    public Materia_prima update (@PathVariable Long id,@RequestBody Materia_prima materia_prima)
+    public Materia_primaDTO update (@PathVariable Long id,@RequestBody Materia_primaDTO dto)
     {
-        materia_prima.setId_materia_prima(id);
-        return materia_primaRepository.save(materia_prima);
+        return materia_primaService.actualizar(id ,dto);
     }
 
 
@@ -53,7 +55,7 @@ public class Materia_primaController
     @DeleteMapping("/{id}")
     public void  delete (@PathVariable Long id)
     {
-        materia_primaRepository.deleteById(id);
+        materia_primaService.eliminar(id);
     }
 
 }

@@ -1,8 +1,7 @@
 package com.sweetsugar.sweetsugar.controller;
-
-import com.sweetsugar.sweetsugar.model.Lotes_produccion;
-import com.sweetsugar.sweetsugar.repository.Lotes_produccionRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.dto.Lotes_produccionDTO;
+//import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.service.Lotes_produccionService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,39 +11,42 @@ import java.util.List;
 
 public class Lotes_produccionController
 {
-    @Autowired
-    private Lotes_produccionRepository lotes_ProduccionRepository;
+  //  @Autowired
+    private final Lotes_produccionService lotes_produccionService;
+    public Lotes_produccionController(Lotes_produccionService lotes_produccionService)
+    {
+        this.lotes_produccionService = lotes_produccionService;
+    }
 
 
     @GetMapping
-    public List<Lotes_produccion> getALl()
+    public List<Lotes_produccionDTO> getALl()
     {
-        return lotes_ProduccionRepository.findAll();
+        return lotes_produccionService.obtenerTodos();
     }
 
     @GetMapping("/{id}")
-    public Lotes_produccion getById(@PathVariable Long id)
+    public Lotes_produccionDTO getById(@PathVariable Long id)
     {
-        return lotes_ProduccionRepository.findById(id).orElse(null);
+        return lotes_produccionService.obtenerPorId(id);
     }
 
     @PostMapping
-    public Lotes_produccion create(@RequestBody Lotes_produccion lotes_produccion)
+    public Lotes_produccionDTO create(@RequestBody Lotes_produccionDTO dto)
     {
-        return lotes_ProduccionRepository.save(lotes_produccion);
+        return lotes_produccionService.guardar(dto);
     }
 
 
     @PutMapping("/{id}")
-    public Lotes_produccion update(@PathVariable Long id,@RequestBody Lotes_produccion lotes_produccion)
+    public Lotes_produccionDTO update(@PathVariable Long id,@RequestBody Lotes_produccionDTO dto)
     {
-        lotes_produccion.setId_lote_produccion(id);
-        return lotes_ProduccionRepository.save(lotes_produccion);
+        return lotes_produccionService.actualizar(id , dto);
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id)
+    public void delete (@PathVariable Long id)
     {
-        lotes_ProduccionRepository.deleteById(id);
+        lotes_produccionService.eliminar(id);
     }
 }

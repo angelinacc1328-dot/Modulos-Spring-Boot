@@ -1,9 +1,7 @@
 package com.sweetsugar.sweetsugar.controller;
-
-import com.sweetsugar.sweetsugar.model.Producto;
-
-import com.sweetsugar.sweetsugar.repository.ProductoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.dto.ProductoDTO;
+//import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.service.ProductoService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,44 +12,46 @@ import java.util.List;
 
 public class ProductoController
 {
-    @Autowired
-    private ProductoRepository productoRepository;
-
+   // @Autowired
+    private final ProductoService productoService;
+    public ProductoController(ProductoService productoService)
+    {
+        this.productoService = productoService;
+    }
 
 
     @GetMapping
-    public List<Producto> getALL()
+    public List<ProductoDTO> getALL()
     {
-        return productoRepository.findAll();
+        return productoService.obtenerTodos();
     }
 
 
 
     @GetMapping("/{id}")
-    public Producto getById(@PathVariable Long id)
+    public ProductoDTO getById(@PathVariable Long id)
     {
-        return productoRepository.findById(id).orElse(null);
+        return productoService.obtenerPorId(id);
     }
 
 
 
     @PostMapping
-    public Producto create(@RequestBody Producto producto)
+    public ProductoDTO create(@RequestBody ProductoDTO dto)
     {
-        return productoRepository.save(producto);
+        return productoService.guardar(dto);
     }
 
     @PutMapping("/{id}")
-    public Producto update(@PathVariable Long id, @RequestBody Producto producto)
+    public ProductoDTO update(@PathVariable Long id, @RequestBody ProductoDTO dto)
     {
-        producto.setId_producto(id);
-        return productoRepository.save(producto);
+        return productoService.actualizar(id, dto);
     }
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id)
     {
-        productoRepository.deleteById(id);
+        productoService.eliminar(id);
     }
 
 }

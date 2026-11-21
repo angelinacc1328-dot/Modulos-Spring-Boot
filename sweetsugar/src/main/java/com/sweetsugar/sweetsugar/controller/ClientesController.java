@@ -1,53 +1,54 @@
 package com.sweetsugar.sweetsugar.controller;
-
-import com.sweetsugar.sweetsugar.model.Clientes;
-import com.sweetsugar.sweetsugar.repository.ClientesRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.dto.ClientesDTO;
+import com.sweetsugar.sweetsugar.service.ClientesService;
+//import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController // indica que la clase recibe peticiones http y devuelve datos en formato tipo json
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/clientes")
 //get mapping indica la ruta url en la que se ejecutara el metodo cuando haya una peticion get clientes
 
 
     public class ClientesController {
-    @Autowired //este le dice a spring que le entrege un objeto de esta clase automaticamente , ya no lo hacemos manualmente
-    private ClientesRepository clientesRepository;
+    //@Autowired //este le dice a spring que le entrege un objeto de esta clase automaticamente , ya no lo hacemos manualmente
+    private final  ClientesService clientesService;
 
-
+public ClientesController(ClientesService clientesService){
+    this.clientesService = clientesService;
+}
 
     @GetMapping
-    public List<Clientes> getAll()
+    public List<ClientesDTO> getAll()
     {
-        return clientesRepository.findAll();// aqui la api trae informacion de los clientes registrados
+        return clientesService.obtenerTodos();// aqui la api trae informacion de los clientes registrados
     }
 
 
     @GetMapping("/{id}")
-    public Clientes getById (@PathVariable Long id)//obtiene un valor que viene dentro de la url
+    public ClientesDTO getById (@PathVariable Long id)//obtiene un valor que viene dentro de la url
     {
-        return clientesRepository.findById(id).orElse(null);//trae info de un usuario en especifico
+        return clientesService.obtenerPorId(id);//trae info de un usuario en especifico
     }
 
 
     @PostMapping
-    public Clientes create (@RequestBody Clientes clientes)
+    public ClientesDTO create (@RequestBody ClientesDTO dto)
     {
-        return clientesRepository.save(clientes);
+        return clientesService.guardar(dto);
     }
 
     @PutMapping("/{id}")
-    public Clientes update (@PathVariable Long id, @RequestBody Clientes clientes)
+    public ClientesDTO update (@PathVariable Long id, @RequestBody ClientesDTO dto)
     {
-        clientes.setId_cliente(id);
-        return clientesRepository.save(clientes);
-    }
+        return clientesService.actualizar(id, dto);//el path v indica el recurso al que le vamos a hacer el cambio
+    }//y el request body contiene los nuevos datos que se le asignaran al a ese cliente en el cuerpo json
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id)
     {
-        clientesRepository.deleteById(id);
+        clientesService.eliminar(id);
     }
 }

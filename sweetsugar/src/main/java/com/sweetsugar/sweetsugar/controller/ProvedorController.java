@@ -1,9 +1,7 @@
 package com.sweetsugar.sweetsugar.controller;
-
-import com.sweetsugar.sweetsugar.model.Provedor;
-import com.sweetsugar.sweetsugar.repository.ProvedorRepository;
-
-import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.beans.factory.annotation.Autowired;
+import com.sweetsugar.sweetsugar.dto.ProvedorDTO;
+import com.sweetsugar.sweetsugar.service.ProvedorService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,40 +11,42 @@ import java.util.List;
 
 public class ProvedorController
 {
-    @Autowired
-    private ProvedorRepository provedorRepository;
-
+    //@Autowired
+    private final ProvedorService provedorService;
+    public ProvedorController(ProvedorService provedorService)
+    {
+        this.provedorService = provedorService;
+    }
 
 
     @GetMapping
-    public List<Provedor> getALL()
+    public List<ProvedorDTO> getALL()
     {
-        return provedorRepository.findAll();
+        return provedorService.obtenerTodos();
     }
 
 
 
     @GetMapping("/{id}")
-    public Provedor getById(@PathVariable Long id)
+    public ProvedorDTO  getById(@PathVariable Long id)
     {
-        return provedorRepository.findById(id).orElse(null);
+        return provedorService.obtenerPorId(id);
     }
 
 
 
     @PostMapping
-    public Provedor create(@RequestBody Provedor provedor)
+    public ProvedorDTO create(@RequestBody ProvedorDTO dto)
     {
-        return provedorRepository.save(provedor);
+        return provedorService.guardar(dto);
     }
 
 
 
     @PutMapping("/{id}")
-    public Provedor update (@PathVariable Long id, @RequestBody Provedor provedor)
+    public ProvedorDTO update (@PathVariable Long id, @RequestBody ProvedorDTO dto)
     {
-        provedor.setId_provedor(id);
-        return provedorRepository.save(provedor);
+        return provedorService.actualizar(id, dto);
     }
 
 
@@ -54,6 +54,6 @@ public class ProvedorController
     @DeleteMapping("/{id}")
     public void delete (@PathVariable Long id)
     {
-        provedorRepository.deleteById(id);
+        provedorService.eliminar(id);
     }
 }
