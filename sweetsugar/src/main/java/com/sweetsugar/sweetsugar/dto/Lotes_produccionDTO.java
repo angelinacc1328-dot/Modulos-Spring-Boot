@@ -13,4 +13,8 @@ public class Lotes_produccionDTO {
     private String fecha_fin;
     private String estado;
 
+    private Long id_empleado;
+    private Long id_producto;
+    private Long id_materia_prima;
+
 }

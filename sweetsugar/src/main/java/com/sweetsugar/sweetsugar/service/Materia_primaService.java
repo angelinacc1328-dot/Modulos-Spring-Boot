@@ -45,16 +45,26 @@ public class Materia_primaService {
             return materia_primaMapper.toDTO(materia_prima);
 
         }
-        public Materia_primaDTO actualizar (Long id, Materia_primaDTO dto)
-        {
-            Materia_prima materiaExistente = materia_primaRepository.findById(id).orElseThrow(() -> new RuntimeException("empleado no econtrado con id:" + id));
-            materiaExistente.setNombre(dto.getNombre());
-            materiaExistente.setFecha_recepcion(dto.getFecha_recepcion());
-            materiaExistente.setEstado_aprobacion(dto.getEstado_aprobacion());
+    public Materia_primaDTO actualizar(Long id, Materia_primaDTO dto) {
 
-            Materia_prima materia_primaGuardada = materia_primaRepository.save(materiaExistente);
-            return materia_primaMapper.toDTO(materia_primaGuardada);
-        }
+        Materia_prima materiaExistente = materia_primaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException(
+                        "Materia prima no encontrada con id: " + id
+                ));
+
+        materiaExistente.setNombre(dto.getNombre());
+        materiaExistente.setFecha_recepcion(dto.getFecha_recepcion());
+        materiaExistente.setEstado_aprobacion(dto.getEstado_aprobacion());
+
+        // Actualizar el proveedor asociado
+        Materia_prima materiaActualizada = materia_primaMapper.toEntity(dto);
+        materiaExistente.setProvedor(materiaActualizada.getProvedor());
+
+        Materia_prima materia_primaGuardada =
+                materia_primaRepository.save(materiaExistente);
+
+        return materia_primaMapper.toDTO(materia_primaGuardada);
+    }
 
         public void eliminar (Long id)
         {
