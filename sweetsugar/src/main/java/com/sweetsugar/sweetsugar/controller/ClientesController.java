@@ -7,7 +7,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController // indica que la clase recibe peticiones http y devuelve datos en formato tipo json
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "https://sweetsugar-front-end.vercel.app"
+})
 @RequestMapping("/api/clientes")
 //get mapping indica la ruta url en la que se ejecutara el metodo cuando haya una peticion get clientes
 

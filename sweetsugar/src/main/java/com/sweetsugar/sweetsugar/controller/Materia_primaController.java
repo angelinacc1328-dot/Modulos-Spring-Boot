@@ -7,7 +7,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "https://sweetsugar-front-end.vercel.app"
+})
 @RequestMapping("/api/materia_prima")
 
 
