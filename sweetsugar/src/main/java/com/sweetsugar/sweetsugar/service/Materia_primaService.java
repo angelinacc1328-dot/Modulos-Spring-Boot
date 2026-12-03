@@ -38,13 +38,13 @@ public class Materia_primaService {
             return materia_primaMapper.toDTO(materia_prima);
         }
 
-        public Materia_primaDTO guardar (Materia_primaDTO dto)
-        {
-            Materia_prima materia_prima = materia_primaMapper.toEntity(dto);
-            materia_primaRepository.save(materia_prima);
-            return materia_primaMapper.toDTO(materia_prima);
+    public Materia_primaDTO guardar(Materia_primaDTO dto) {
+        Materia_prima materia_prima = materia_primaMapper.toEntity(dto);
 
-        }
+        Materia_prima materiaGuardada = materia_primaRepository.save(materia_prima);
+
+        return materia_primaMapper.toDTO(materiaGuardada);
+    }
     public Materia_primaDTO actualizar(Long id, Materia_primaDTO dto) {
 
         Materia_prima materiaExistente = materia_primaRepository.findById(id)

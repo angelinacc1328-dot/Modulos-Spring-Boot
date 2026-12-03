@@ -3,7 +3,10 @@ package com.sweetsugar.sweetsugar.model;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
+
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "lotes_produccion")
@@ -19,11 +22,11 @@ public class Lotes_produccion
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id_lote_produccion;
 
-    @NotBlank(message = "la fecha de inicio es obligatoria")
-    private String fecha_inicio;
+    @NotNull(message = "la fecha de inicio es obligatoria")
+    private LocalDate fecha_inicio;
 
-    @NotBlank(message = "la fecha fin  es obligatoria")
-    private String fecha_fin;
+    @NotNull(message = "la fecha fin  es obligatoria")
+    private LocalDate fecha_fin;
 
     @NotBlank(message = "el estado es obligatorio")
     private String estado;
@@ -36,8 +39,9 @@ public class Lotes_produccion
 
 
 
-    @ManyToOne
-    @JoinColumn(name = "id_producto")
+    @NotNull(message = "el producto es obligatorio")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_producto", nullable = false)
     @JsonBackReference("producto-lote")
     private Producto producto;
 

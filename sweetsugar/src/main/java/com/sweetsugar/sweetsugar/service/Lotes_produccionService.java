@@ -37,19 +37,35 @@ public class Lotes_produccionService {
 
     public Lotes_produccionDTO guardar(Lotes_produccionDTO dto) {
         Lotes_produccion lote_produccion = lotes_ProduccionMapper.toEntity(dto);
-        lotes_ProduccionRepository.save(lote_produccion);
-        return lotes_ProduccionMapper.toDTO(lote_produccion);
+
+        Lotes_produccion loteGuardado = lotes_ProduccionRepository.save(lote_produccion);
+
+        return lotes_ProduccionMapper.toDTO(loteGuardado);
     }
 
     public Lotes_produccionDTO actualizar(Long id, Lotes_produccionDTO dto) {
-        Lotes_produccion lote_produccionExistente = lotes_ProduccionRepository.findById(id).orElseThrow(() -> new RuntimeException("lote de produccion no encontrado con id:" + id));
-        lote_produccionExistente.setFecha_inicio(dto.getFecha_inicio());
-        lote_produccionExistente.setFecha_fin(dto.getFecha_fin());
-        lote_produccionExistente.setEstado(dto.getEstado());
 
-        Lotes_produccion lotes_produccionGuardado = lotes_ProduccionRepository.save(lote_produccionExistente);
-        return lotes_ProduccionMapper.toDTO(lotes_produccionGuardado);
+        Lotes_produccion loteExistente = lotes_ProduccionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException(
+                        "lote de produccion no encontrado con id: " + id
+                ));
 
+        // Convertir el DTO a entidad para recuperar las relaciones
+        Lotes_produccion loteActualizado = lotes_ProduccionMapper.toEntity(dto);
+
+        // Actualizar los datos del lote
+        loteExistente.setFecha_inicio(dto.getFecha_inicio());
+        loteExistente.setFecha_fin(dto.getFecha_fin());
+        loteExistente.setEstado(dto.getEstado());
+
+        // Actualizar las relaciones
+        loteExistente.setEmpleado(loteActualizado.getEmpleado());
+        loteExistente.setProducto(loteActualizado.getProducto());
+        loteExistente.setMateria_prima(loteActualizado.getMateria_prima());
+
+        Lotes_produccion loteGuardado = lotes_ProduccionRepository.save(loteExistente);
+
+        return lotes_ProduccionMapper.toDTO(loteGuardado);
     }
     public void eliminar (Long id)
     {

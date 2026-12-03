@@ -3,9 +3,11 @@ package com.sweetsugar.sweetsugar.model;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
+import java.time.LocalDate;
 import java.util.List;
 
 
@@ -27,8 +29,8 @@ public class Materia_prima
     @NotBlank(message = "el nombre es obligatorio")
     private String nombre;
 
-    @NotBlank(message = "la fecha de recepcion es obligatoria")
-    private String fecha_recepcion;
+    @NotNull(message = "la fecha de recepcion es obligatoria")
+    private LocalDate fecha_recepcion;
 
     @NotBlank(message = "el estado de aprobacion es obligatorio")
     private String estado_aprobacion;

@@ -4,7 +4,7 @@ import com.sweetsugar.sweetsugar.model.Producto;
 import com.sweetsugar.sweetsugar.mapper.ProductoMapper;
 import com.sweetsugar.sweetsugar.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,8 +43,9 @@ public class ProductoService {
     public ProductoDTO guardar(ProductoDTO dto)
     {
         Producto producto = productoMapper.toEntity(dto);
-        productoRepository.save(producto);
-        return productoMapper.toDTO(producto);
+        Producto productoGuardado = productoRepository.save(producto);
+
+        return productoMapper.toDTO(productoGuardado);
     }
 
     public ProductoDTO actualizar(Long id, ProductoDTO dto)

@@ -3,14 +3,16 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.Data;
 
+import java.time.LocalDate;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 
 public class Lotes_produccionDTO {
     private Long id_lote_produccion;
-    private String fecha_inicio;
-    private String fecha_fin;
+    private LocalDate fecha_inicio;
+    private LocalDate fecha_fin;
     private String estado;
 
     private Long id_empleado;
