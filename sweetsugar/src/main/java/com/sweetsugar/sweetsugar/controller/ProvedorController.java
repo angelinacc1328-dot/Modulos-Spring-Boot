@@ -9,7 +9,8 @@ import java.util.List;
 @RestController
 @CrossOrigin(origins = {
         "http://localhost:5173",
-        "https://sweetsugar-front-end.vercel.app"
+        "https://sweetsugar-front-end.vercel.app",
+        "https://sweetsugar-front-end-git-main-angelina-28a2.vercel.app"
 })
 @RequestMapping("/api/provedor")
 
