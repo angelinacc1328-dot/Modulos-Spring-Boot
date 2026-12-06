@@ -60,20 +60,30 @@ public class Lotes_produccionMapper {
         lote.setFecha_fin(dto.getFecha_fin());
         lote.setEstado(dto.getEstado());
 
-        lote.setEmpleado(
-                empleadoRepository.findById(dto.getId_empleado())
-                        .orElseThrow(() -> new RuntimeException("Empleado no encontrado"))
-        );
+        // EMPLEADO OPCIONAL
+        if (dto.getId_empleado() != null) {
+            lote.setEmpleado(
+                    empleadoRepository.findById(dto.getId_empleado())
+                            .orElseThrow(() ->
+                                    new RuntimeException("Empleado no encontrado"))
+            );
+        }
 
+        // PRODUCTO OBLIGATORIO
         lote.setProducto(
                 productoRepository.findById(dto.getId_producto())
-                        .orElseThrow(() -> new RuntimeException("Producto no encontrado"))
+                        .orElseThrow(() ->
+                                new RuntimeException("Producto no encontrado"))
         );
 
-        lote.setMateria_prima(
-                materiaPrimaRepository.findById(dto.getId_materia_prima())
-                        .orElseThrow(() -> new RuntimeException("Materia prima no encontrada"))
-        );
+        // MATERIA PRIMA OPCIONAL
+        if (dto.getId_materia_prima() != null) {
+            lote.setMateria_prima(
+                    materiaPrimaRepository.findById(dto.getId_materia_prima())
+                            .orElseThrow(() ->
+                                    new RuntimeException("Materia prima no encontrada"))
+            );
+        }
 
         return lote;
     }
